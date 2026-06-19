@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Микроэлектроника - экран сотрудника</title>
+  <style>
+    :root {
+      font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, Inter, system-ui, Roboto, "Segoe UI", Arial, sans-serif;
+      --bg: #fafafa;
+      --surface: #fff;
+      --text: #18181b;
+      --muted: #71717a;
+      --soft: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --brand: #961618;
+      --brand-soft: #fff1f2;
+      --brand-border: #fecdd3;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.45; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .shell { display: grid; grid-template-columns: 238px 1fr; min-height: 100vh; }
+    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 14px 10px; }
+    .brand { align-items: center; border-bottom: 1px solid var(--border); display: flex; gap: 10px; padding: 0 8px 12px; }
+    .brand-mark { background: var(--brand); border-radius: 6px; color: #fff; display: grid; font-weight: 800; height: 34px; place-items: center; width: 34px; }
+    .brand strong { display: block; font-size: 15px; line-height: 1.1; }
+    .brand span { color: var(--muted); display: block; font-size: 12px; }
+    .nav-section { margin-top: 16px; }
+    .nav-title { color: var(--muted); font-size: 11px; font-weight: 700; padding: 0 10px 5px; }
+    .nav-item { align-items: center; border-radius: 6px; color: #3f3f46; display: flex; gap: 10px; min-height: 38px; padding: 8px 10px; text-decoration: none; }
+    .nav-item.active { background: var(--brand-soft); box-shadow: inset 3px 0 0 var(--brand), inset 0 0 0 1px var(--brand-border); color: #7f1215; font-weight: 650; }
+    .nav-icon { display: inline-grid; height: 18px; place-items: center; width: 18px; }
+
+    .topbar { align-items: center; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: inset 0 -2px 0 var(--brand); display: flex; justify-content: flex-end; min-height: 64px; padding: 0 18px; }
+    .userbox { align-items: center; display: flex; gap: 10px; }
+    .page { padding: 22px 16px 36px; }
+    .page-header { align-items: flex-start; display: flex; gap: 14px; justify-content: space-between; margin-bottom: 16px; }
+    .page-title { font-size: 23px; font-weight: 650; line-height: 1.2; margin: 0; }
+    .page-subtitle { color: var(--muted); margin-top: 4px; }
+
+    .chip { align-items: center; border-radius: 999px; display: inline-flex; font-size: 12px; font-weight: 650; min-height: 24px; padding: 3px 9px; white-space: nowrap; }
+    .chip.neutral { background: var(--soft); color: #52525b; }
+    .chip.blue { background: var(--blue-soft); color: var(--blue); }
+    .chip.green { background: var(--green-soft); color: var(--green); }
+    .chip.amber { background: var(--amber-soft); color: var(--amber); }
+    .chip.red { background: var(--red-soft); color: var(--red); }
+
+    .btn { align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--text); display: inline-flex; font-weight: 650; gap: 8px; height: 36px; justify-content: center; padding: 0 12px; white-space: nowrap; }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn.full { width: 100%; }
+
+    .layout { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) 380px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .panel-header { align-items: center; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; min-height: 46px; padding: 10px 12px; }
+    .panel-title { font-size: 15px; font-weight: 700; margin: 0; }
+    .panel-body { padding: 12px; }
+
+    .stage-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .stage-tab { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: #52525b; font-weight: 650; min-height: 34px; padding: 6px 12px; }
+    .stage-tab.active { background: var(--brand-soft); border-color: var(--brand-border); color: #7f1215; }
+
+    .queue-grid { display: grid; gap: 10px; }
+    .task-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .task-card.selected { border-color: #93c5fd; box-shadow: inset 0 0 0 1px #93c5fd; }
+    .task-head { align-items: flex-start; display: flex; gap: 12px; justify-content: space-between; }
+    .task-number { color: var(--muted); font-size: 12px; font-weight: 650; }
+    .task-name { font-size: 16px; font-weight: 750; margin-top: 2px; }
+    .qty { font-size: 28px; font-weight: 800; line-height: 1; text-align: right; white-space: nowrap; }
+    .qty span { color: var(--muted); font-size: 12px; font-weight: 650; }
+    .meta-grid { display: grid; gap: 8px; grid-template-columns: repeat(4, minmax(110px, 1fr)); margin: 12px 0; }
+    .meta { background: var(--soft); border-radius: 6px; padding: 7px 8px; }
+    .meta span { color: var(--muted); display: block; font-size: 11px; }
+    .meta strong { display: block; font-size: 13px; }
+    .task-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .form { display: grid; gap: 10px; }
+    .label { color: var(--muted); display: block; font-size: 12px; font-weight: 650; margin-bottom: 4px; }
+    .field { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 6px; height: 36px; padding: 0 10px; width: 100%; }
+    textarea.field { height: 70px; padding-top: 8px; resize: vertical; }
+    .split { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+    .hint { color: var(--muted); font-size: 12px; }
+    .side { display: grid; gap: 14px; position: sticky; top: 78px; }
+
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid #f0f0f1; padding: 8px 6px; text-align: left; }
+    th { color: var(--muted); font-size: 12px; font-weight: 700; }
+
+    @media (max-width: 1180px) {
+      .layout { grid-template-columns: 1fr; }
+      .side { position: static; }
+    }
+    @media (max-width: 920px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .meta-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">P</div><div><strong>ERP Pulse</strong><span>Сотрудник</span></div></div>
+      <section class="nav-section">
+        <div class="nav-title">РАБОТА</div>
+        <a class="nav-item active" href="#"><span class="nav-icon">▣</span>Микроэлектроника</a>
+        <a class="nav-item" href="#"><span class="nav-icon">✓</span>Мои задачи</a>
+        <a class="nav-item" href="#"><span class="nav-icon">☰</span>Чаты</a>
+      </section>
+    </aside>
+
+    <main>
+      <header class="topbar"><div class="userbox"><span>Иван Петров</span><span class="chip neutral">Сотрудник · микроэлектроника</span></div></header>
+
+      <section class="page">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Очередь микроэлектроники</h1>
+            <div class="page-subtitle">Сотрудник видит партии на этапах и передает количество дальше частями.</div>
+          </div>
+          <span class="chip blue">Показаны все этапы MVP</span>
+        </div>
+
+        <div class="stage-tabs">
+          <button class="stage-tab">Все</button>
+          <button class="stage-tab active">SMT</button>
+          <button class="stage-tab">Ручная сборка</button>
+          <button class="stage-tab">Прошивка</button>
+          <button class="stage-tab">ОТК</button>
+          <button class="stage-tab">Доработка</button>
+        </div>
+
+        <div class="layout">
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">SMT · доступные партии</h2>
+              <span class="chip neutral">112 шт на этапе</span>
+            </div>
+            <div class="panel-body">
+              <div class="queue-grid">
+                <article class="task-card selected">
+                  <div class="task-head">
+                    <div>
+                      <div class="task-number">ME-000123</div>
+                      <div class="task-name">Контроллер DUOS GPS</div>
+                    </div>
+                    <div class="qty">40 <span>шт</span></div>
+                  </div>
+                  <div class="meta-grid">
+                    <div class="meta"><span>PCB</span><strong>rev 2.1</strong></div>
+                    <div class="meta"><span>FW</span><strong>1.0.8</strong></div>
+                    <div class="meta"><span>На этапе</span><strong>SMT</strong></div>
+                    <div class="meta"><span>Статус</span><strong>В работе</strong></div>
+                  </div>
+                  <div class="task-actions">
+                    <button class="btn primary">Передать дальше</button>
+                    <button class="btn">В доработку</button>
+                    <button class="btn">Комментарий</button>
+                  </div>
+                </article>
+
+                <article class="task-card">
+                  <div class="task-head">
+                    <div>
+                      <div class="task-number">ME-000128</div>
+                      <div class="task-name">Контроллер Хроно</div>
+                    </div>
+                    <div class="qty">72 <span>шт</span></div>
+                  </div>
+                  <div class="meta-grid">
+                    <div class="meta"><span>PCB</span><strong>rev 2.0</strong></div>
+                    <div class="meta"><span>FW</span><strong>1.4.2</strong></div>
+                    <div class="meta"><span>На этапе</span><strong>SMT</strong></div>
+                    <div class="meta"><span>В очереди</span><strong>1 день</strong></div>
+                  </div>
+                  <div class="task-actions">
+                    <button class="btn primary">Передать дальше</button>
+                    <button class="btn">В доработку</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <aside class="side">
+            <section class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Передать количество</h2>
+                <span class="chip blue">ME-000123</span>
+              </div>
+              <div class="panel-body">
+                <div class="form">
+                  <div>
+                    <label class="label">Откуда</label>
+                    <input class="field" value="SMT · доступно 40 шт" readonly />
+                  </div>
+                  <div>
+                    <label class="label">Куда</label>
+                    <select class="field">
+                      <option>Ручная сборка</option>
+                      <option>Прошивка</option>
+                      <option>ОТК</option>
+                      <option>В доработку</option>
+                    </select>
+                  </div>
+                  <div class="split">
+                    <div>
+                      <label class="label">Передать</label>
+                      <input class="field" value="25" />
+                    </div>
+                    <div>
+                      <label class="label">Останется</label>
+                      <input class="field" value="15" readonly />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="label">Комментарий</label>
+                    <textarea class="field">Первая часть после установки компонентов.</textarea>
+                  </div>
+                  <button class="btn primary full">Подтвердить передачу</button>
+                  <div class="hint">Остаток автоматически остается на текущем этапе. Причина нужна только для доработки или брака.</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Мои последние действия</h2>
+              </div>
+              <div class="panel-body">
+                <table>
+                  <thead>
+                    <tr><th>Партия</th><th>Действие</th><th>Кол-во</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>ME-000123</td><td>SMT -> сборка</td><td>35</td></tr>
+                    <tr><td>ME-000128</td><td>комментарий</td><td>-</td></tr>
+                    <tr><td>ME-000119</td><td>SMT -> ОТК</td><td>12</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Важно</h2>
+              </div>
+              <div class="panel-body">
+                <div class="hint">Сотрудник не оформляет приход на склад и не списывает окончательный брак после ОТК. Эти действия делает диспетчер.</div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

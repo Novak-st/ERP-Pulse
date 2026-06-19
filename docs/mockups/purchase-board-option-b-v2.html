@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Доска закупок - вариант B v2</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #101722;
+        --panel: #182231;
+        --panel-2: #202c3d;
+        --card: #2b394c;
+        --line: #3b4a5e;
+        --text: #eef3f8;
+        --muted: #9fb0c3;
+        --blue: #4f8cff;
+        --green: #56c596;
+        --yellow: #ffd166;
+        --red: #ff6b6b;
+        --purple: #b77dff;
+        --cyan: #5ed2d1;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: Inter, Segoe UI, Arial, sans-serif;
+        background: linear-gradient(135deg, #0f1724 0%, #172032 58%, #111722 100%);
+        color: var(--text);
+      }
+
+      header {
+        padding: 22px 28px 14px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 26px;
+        letter-spacing: 0;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .shell {
+        height: calc(100vh - 86px);
+        min-height: 650px;
+        display: grid;
+        grid-template-rows: 50px minmax(0, 1fr);
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 14px;
+        background: #18202d;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .tab {
+        border-radius: 7px;
+        padding: 7px 12px;
+        background: #273346;
+        color: #d8e1ec;
+        font-size: 13px;
+      }
+
+      .tab.active {
+        background: var(--blue);
+        color: white;
+      }
+
+      .search {
+        min-width: 260px;
+        padding: 7px 10px;
+        border-radius: 7px;
+        background: #253044;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .button {
+        margin-left: auto;
+        border-radius: 7px;
+        padding: 8px 12px;
+        background: var(--blue);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .workarea {
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 390px;
+      }
+
+      .board {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 260px;
+        gap: 12px;
+        padding: 14px;
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+
+      .column {
+        min-height: 100%;
+        border-radius: 8px;
+        background: rgba(32, 44, 61, 0.82);
+        border-top: 4px solid var(--line);
+        padding: 10px;
+      }
+
+      .column.new { border-top-color: var(--blue); }
+      .column.process { border-top-color: var(--yellow); }
+      .column.work { border-top-color: var(--purple); }
+      .column.delivery { border-top-color: var(--cyan); }
+      .column.pickup { border-top-color: #f59e0b; }
+      .column.received { border-top-color: var(--green); }
+      .column.closed { border-top-color: #94a3b8; }
+      .column.cancelled { border-top-color: var(--red); }
+
+      .column-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-weight: 800;
+        font-size: 14px;
+      }
+
+      .count {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .purchase-card {
+        background: var(--card);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 9px;
+      }
+
+      .purchase-card.selected {
+        border-color: rgba(79, 140, 255, 0.8);
+        box-shadow: 0 0 0 2px rgba(79, 140, 255, 0.18);
+      }
+
+      .card-title {
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1.25;
+        margin-bottom: 8px;
+      }
+
+      .card-subtitle {
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .chip {
+        border-radius: 6px;
+        padding: 4px 7px;
+        background: rgba(255,255,255,0.09);
+        color: #d6dfeb;
+        font-size: 11px;
+      }
+
+      .chip.red { background: rgba(255, 107, 107, 0.18); color: #ffb2b2; }
+      .chip.green { background: rgba(86, 197, 150, 0.18); color: #aef2d6; }
+      .chip.yellow { background: rgba(255, 209, 102, 0.18); color: #ffe2a1; }
+      .chip.purple { background: rgba(183, 125, 255, 0.2); color: #dbc2ff; }
+      .chip.blue { background: rgba(79, 140, 255, 0.18); color: #b9d0ff; }
+
+      .avatar {
+        margin-left: auto;
+        width: 23px;
+        height: 23px;
+        border-radius: 50%;
+        display: inline-grid;
+        place-items: center;
+        background: #2396c8;
+        color: white;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .progress {
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.12);
+        overflow: hidden;
+        margin: 9px 0 8px;
+      }
+
+      .progress span {
+        display: block;
+        height: 100%;
+        background: var(--green);
+      }
+
+      .detail {
+        min-height: 0;
+        overflow-y: auto;
+        background: #1d2838;
+        border-left: 1px solid rgba(255,255,255,0.1);
+        padding: 16px;
+      }
+
+      .detail-head {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+
+      .detail-title {
+        font-size: 18px;
+        font-weight: 900;
+        margin-bottom: 4px;
+      }
+
+      .close {
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        display: grid;
+        place-items: center;
+        background: #2b394c;
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .field {
+        padding: 10px;
+        border-radius: 7px;
+        background: #263348;
+      }
+
+      .field span {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .field strong {
+        font-size: 13px;
+      }
+
+      .section-title {
+        margin: 18px 0 9px;
+        color: #dfe8f4;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .line-list {
+        display: grid;
+        gap: 8px;
+      }
+
+      .line {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 10px;
+        border-radius: 7px;
+        background: #263348;
+        font-size: 13px;
+      }
+
+      .line-name {
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+
+      .line-meta {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .line-progress {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .line-progress strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .button-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .action {
+        border-radius: 7px;
+        padding: 8px 11px;
+        background: var(--blue);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .action.secondary {
+        background: #33445d;
+      }
+
+      .note {
+        margin-top: 16px;
+        padding: 11px;
+        border-radius: 8px;
+        border: 1px solid rgba(86, 197, 150, 0.22);
+        background: rgba(86, 197, 150, 0.08);
+        color: #c7f4df;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      @media (max-width: 1050px) {
+        .workarea {
+          grid-template-columns: 1fr;
+        }
+
+        .detail {
+          border-left: 0;
+          border-top: 1px solid rgba(255,255,255,0.1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Доска закупок: вариант B с вашими статусами</h1>
+      <p>Панель справа открывается при клике на карточку. Колонка “Получено” означает, что уже есть приход, но заявка может быть закрыта не полностью.</p>
+    </header>
+
+    <div class="shell">
+      <div class="toolbar">
+        <span class="tab active">Доска</span>
+        <span class="tab">Список</span>
+        <span class="tab">Календарь</span>
+        <span class="search">Поиск, ответственный, тег</span>
+        <span class="button">Новая заявка</span>
+      </div>
+
+      <div class="workarea">
+        <main class="board">
+          <section class="column new">
+            <div class="column-title">Новые <span class="count">2</span></div>
+            <article class="purchase-card">
+              <div class="card-title">ЗК-00044</div>
+              <div class="card-subtitle">АКБ MUST LP15-12200 и еще 2 позиции</div>
+              <div class="meta"><span class="chip">0 / 3 поз.</span><span class="chip red">до 03.06</span><span class="avatar">НС</span></div>
+            </article>
+          </section>
+
+          <section class="column process">
+            <div class="column-title">В обработке <span class="count">1</span></div>
+            <article class="purchase-card">
+              <div class="card-title">ЗК-00043</div>
+              <div class="card-subtitle">Подбирается поставщик по корпусам</div>
+              <div class="meta"><span class="chip blue">пластик</span><span class="avatar">ЮТ</span></div>
+            </article>
+          </section>
+
+          <section class="column work">
+            <div class="column-title">В работе <span class="count">2</span></div>
+            <article class="purchase-card">
+              <div class="card-title">ЗК-00042</div>
+              <div class="card-subtitle">Профиль ПСС, крепеж, стойки</div>
+              <div class="meta"><span class="chip yellow">цены согласованы</span><span class="avatar">АС</span></div>
+            </article>
+          </section>
+
+          <section class="column delivery">
+            <div class="column-title">Доставка <span class="count">2</span></div>
+            <article class="purchase-card">
+              <div class="card-title">ЗК-00041</div>
+              <div class="card-subtitle">Колодка 1506 ЕКФ - 200 шт</div>
+              <div class="meta"><span class="chip purple">транспортная</span><span class="chip red">31.05</span></div>
+            </article>
+          </section>
+
+          <section class="column pickup">
+            <div class="column-title">Самовывоз <span class="count">1</span></div>
+            <article class="purchase-card">
+              <div class="card-title">ЗК-00040</div>
+              <div class="card-subtitle">Шкаф ИСП 1 - 100 шт</div>
+              <div class="meta"><span class="chip yellow">забрать сегодня</span><span class="avatar">НС</span></div>
+            </article>
+          </section>
+
+          <section class="column received">
+            <div class="column-title">Получено <span class="count">2</span></div>
+            <article class="purchase-card selected">
+              <div class="card-title">ЗК-00039</div>
+              <div class="card-subtitle">Скотч, телеги, профиль</div>
+              <div class="progress"><span style="width: 68%"></span></div>
+              <div class="meta"><span class="chip green">8 / 12 поз.</span><span class="chip">68%</span><span class="avatar">НС</span></div>
+            </article>
+          </section>
+
+          <section class="column closed">
+            <div class="column-title">Закрыто <span class="count">7</span></div>
+            <article class="purchase-card">
+              <div class="card-title">ЗК-00031</div>
+              <div class="card-subtitle">Шкаф ИСП 2 - 100 шт</div>
+              <div class="meta"><span class="chip green">100%</span><span class="avatar">НС</span></div>
+            </article>
+          </section>
+
+          <section class="column cancelled">
+            <div class="column-title">Отменено <span class="count">1</span></div>
+          </section>
+        </main>
+
+        <aside class="detail">
+          <div class="detail-head">
+            <div>
+              <div class="detail-title">ЗК-00039</div>
+              <p>Скотч, телеги, профиль. Часть уже оприходована, остаток еще ожидается.</p>
+            </div>
+            <div class="close">×</div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field"><span>Ответственный</span><strong>Никита С.</strong></div>
+            <div class="field"><span>Срок</span><strong>28.05.2026</strong></div>
+            <div class="field"><span>Статус</span><strong>Получено</strong></div>
+            <div class="field"><span>Склад</span><strong>Основной</strong></div>
+          </div>
+
+          <div class="section-title">Позиции</div>
+          <div class="line-list">
+            <div class="line">
+              <div>
+                <div class="line-name">Скотч ИО Технологджи</div>
+                <div class="line-meta">300 рулонов заказано</div>
+              </div>
+              <div class="line-progress"><strong>300 / 300</strong><span class="chip green">готово</span></div>
+            </div>
+            <div class="line">
+              <div>
+                <div class="line-name">Телеги 30 шт</div>
+                <div class="line-meta">ожидаем остаток от поставщика</div>
+              </div>
+              <div class="line-progress"><strong>18 / 30</strong><span class="chip yellow">12 осталось</span></div>
+            </div>
+            <div class="line">
+              <div>
+                <div class="line-name">Профиль 2400</div>
+                <div class="line-meta">1000 шт, 9 упаковок</div>
+              </div>
+              <div class="line-progress"><strong>500 / 1000</strong><span class="chip yellow">500 осталось</span></div>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <div class="action">Оприходовать</div>
+            <div class="action secondary">Перенести статус</div>
+          </div>
+
+          <div class="note">
+            “Получено” здесь не равно “полностью закрыто”: это рабочая колонка для заявок, по которым уже были приходы. Финальное завершение - колонка “Закрыто”.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </body>
+</html>

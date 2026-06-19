@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Микроэлектроника - WIP макет</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, Inter, system-ui, Roboto, "Segoe UI", Arial, sans-serif;
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #71717a;
+      --muted-soft: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --brand: #961618;
+      --brand-soft: #fff1f2;
+      --brand-border: #fecdd3;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --shadow: 0 1px 2px rgba(24, 24, 27, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 238px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 14px 10px;
+    }
+
+    .brand {
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 8px 12px;
+    }
+
+    .brand-mark {
+      background: var(--brand);
+      border-radius: 6px;
+      color: #fff;
+      display: grid;
+      font-weight: 800;
+      height: 34px;
+      place-items: center;
+      width: 34px;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.1;
+    }
+
+    .brand span {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+    }
+
+    .nav-section {
+      margin-top: 16px;
+    }
+
+    .nav-title {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 0 10px 5px;
+    }
+
+    .nav-item {
+      align-items: center;
+      border-radius: 6px;
+      color: #3f3f46;
+      display: flex;
+      gap: 10px;
+      min-height: 38px;
+      padding: 8px 10px;
+      text-decoration: none;
+    }
+
+    .nav-item svg {
+      color: #52525b;
+      flex: 0 0 auto;
+      height: 18px;
+      width: 18px;
+    }
+
+    .nav-item.active {
+      background: var(--brand-soft);
+      box-shadow: inset 3px 0 0 var(--brand), inset 0 0 0 1px var(--brand-border);
+      color: #7f1215;
+      font-weight: 650;
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    .topbar {
+      align-items: center;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: inset 0 -2px 0 var(--brand);
+      display: flex;
+      justify-content: flex-end;
+      min-height: 64px;
+      padding: 0 18px;
+    }
+
+    .userbox {
+      align-items: center;
+      color: #3f3f46;
+      display: flex;
+      gap: 10px;
+    }
+
+    .chip {
+      align-items: center;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      display: inline-flex;
+      font-size: 12px;
+      font-weight: 650;
+      gap: 5px;
+      min-height: 24px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+
+    .chip.neutral {
+      background: var(--muted-soft);
+      color: #52525b;
+    }
+
+    .chip.blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .chip.green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .chip.amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .chip.red {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .page {
+      padding: 22px 16px 36px;
+    }
+
+    .page-header {
+      align-items: flex-start;
+      display: flex;
+      gap: 14px;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 23px;
+      font-weight: 650;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .page-subtitle {
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      display: inline-flex;
+      font-weight: 650;
+      gap: 8px;
+      height: 36px;
+      padding: 0 12px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .btn.icon-only {
+      justify-content: center;
+      padding: 0;
+      width: 36px;
+    }
+
+    .btn svg {
+      height: 17px;
+      width: 17px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(5, minmax(130px, 1fr));
+      margin-bottom: 14px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 11px 12px;
+    }
+
+    .kpi span {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 23px;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 10px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .field,
+    .select {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      height: 36px;
+      min-width: 170px;
+      padding: 0 10px;
+    }
+
+    .board-wrap {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      align-items: start;
+    }
+
+    .board {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(6, minmax(178px, 1fr));
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .lane {
+      background: #fcfcfd;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      min-height: 540px;
+      min-width: 178px;
+      padding: 10px;
+    }
+
+    .lane-header {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .lane-title {
+      align-items: center;
+      display: flex;
+      font-weight: 700;
+      gap: 7px;
+    }
+
+    .lane-count {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .lane-dot {
+      border-radius: 999px;
+      height: 8px;
+      width: 8px;
+    }
+
+    .lane-dot.plan { background: #71717a; }
+    .lane-dot.smt { background: #2563eb; }
+    .lane-dot.assembly { background: #7c3aed; }
+    .lane-dot.flash { background: #b45309; }
+    .lane-dot.qc { background: #15803d; }
+    .lane-dot.stock { background: #961618; }
+
+    .wip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+      padding: 10px;
+    }
+
+    .wip-card.selected {
+      border-color: #93c5fd;
+      box-shadow: inset 0 0 0 1px #93c5fd, var(--shadow);
+    }
+
+    .wip-topline {
+      align-items: flex-start;
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .wip-number {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .wip-name {
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .qty {
+      color: var(--text);
+      font-size: 22px;
+      font-weight: 750;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .qty span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .meta-grid {
+      display: grid;
+      gap: 6px;
+      grid-template-columns: 1fr 1fr;
+      margin: 10px 0;
+    }
+
+    .meta {
+      background: var(--muted-soft);
+      border-radius: 6px;
+      padding: 6px 7px;
+    }
+
+    .meta span {
+      color: var(--muted);
+      display: block;
+      font-size: 11px;
+    }
+
+    .meta strong {
+      display: block;
+      font-size: 12px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .card-actions .btn {
+      height: 30px;
+      justify-content: center;
+      padding: 0 9px;
+      width: 100%;
+    }
+
+    .side-stack {
+      display: grid;
+      gap: 14px;
+      position: sticky;
+      top: 78px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      min-height: 46px;
+      padding: 10px 12px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .panel-body {
+      padding: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .field-label {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+      font-weight: 650;
+      margin-bottom: 4px;
+    }
+
+    .full-field {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      height: 36px;
+      padding: 0 10px;
+      width: 100%;
+    }
+
+    textarea.full-field {
+      height: 68px;
+      padding-top: 8px;
+      resize: vertical;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .split-row {
+      display: grid;
+      gap: 8px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .defect-table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    .defect-table th,
+    .defect-table td {
+      border-bottom: 1px solid #f0f0f1;
+      padding: 8px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .defect-table th {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .report-panel {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+
+    .report-title {
+      align-items: center;
+      display: flex;
+      gap: 8px;
+    }
+
+    .report-icon {
+      align-items: center;
+      background: var(--red-soft);
+      border: 1px solid #fecaca;
+      border-radius: 999px;
+      color: var(--red);
+      display: inline-flex;
+      height: 26px;
+      justify-content: center;
+      width: 26px;
+    }
+
+    .report-icon svg {
+      height: 15px;
+      width: 15px;
+    }
+
+    .empty-card {
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 1260px) {
+      .board-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .side-stack {
+        position: static;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(130px, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page-header {
+        display: block;
+      }
+
+      .header-actions {
+        justify-content: flex-start;
+        margin-top: 12px;
+      }
+
+      .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .field,
+      .select {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">P</div>
+        <div>
+          <strong>ERP Pulse</strong>
+          <span>Диспетчер</span>
+        </div>
+      </div>
+
+      <section class="nav-section">
+        <div class="nav-title">ОБЗОР</div>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h8V3H3v10Z"/><path d="M13 21h8V11h-8v10Z"/><path d="M13 3v6h8V3h-8Z"/><path d="M3 21h8v-6H3v6Z"/></svg>
+          Рабочий стол
+        </a>
+      </section>
+
+      <section class="nav-section">
+        <div class="nav-title">ОПЕРАЦИИ</div>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V8l5 4V8l5 4V8l4 3v10"/><path d="M7 17h2"/><path d="M12 17h2"/></svg>
+          Производство
+        </a>
+        <a class="nav-item active" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4"/><path d="M15 1v4"/><path d="M9 19v4"/><path d="M15 19v4"/><path d="M1 9h4"/><path d="M1 15h4"/><path d="M19 9h4"/><path d="M19 15h4"/><path d="M9 9h6v6H9z"/></svg>
+          Микроэлектроника
+        </a>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 6H6"/></svg>
+          Закупки
+        </a>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 17h4V5h3l-5-4-5 4h3v12Z"/><path d="M20 21H4"/></svg>
+          Приемки
+        </a>
+      </section>
+
+      <section class="nav-section">
+        <div class="nav-title">СКЛАД</div>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6v11H3V9Z"/><path d="M9 22V12h6v10"/></svg>
+          Остатки
+        </a>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg>
+          Склады
+        </a>
+      </section>
+
+      <section class="nav-section">
+        <div class="nav-title">СПРАВОЧНИКИ</div>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8"/><path d="M3 8v8"/><path d="M12 2v20"/><path d="M3 8l9-6 9 6-9 6-9-6Z"/><path d="M3 16l9 6 9-6"/></svg>
+          Номенклатура
+        </a>
+      </section>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="userbox">
+          <span>Анна Смирнова</span>
+          <span class="chip neutral">Диспетчер</span>
+        </div>
+      </header>
+
+      <section class="page">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Микроэлектроника</h1>
+            <div class="page-subtitle">WIP-доска партий контроллеров: план, этапы, ОТК, выпуск и проблемные количества.</div>
+          </div>
+          <div class="header-actions">
+            <button class="btn" title="Открыть отчет брака">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              Брак и доработка
+            </button>
+            <button class="btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+              Обновить
+            </button>
+            <button class="btn primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              Новая партия
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi"><span>В плане</span><strong>3</strong></div>
+          <div class="kpi"><span>В работе WIP</span><strong>286</strong></div>
+          <div class="kpi"><span>Готово к складу</span><strong>48</strong></div>
+          <div class="kpi"><span>В доработке</span><strong>17</strong></div>
+          <div class="kpi"><span>Окончательный брак</span><strong>6</strong></div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters">
+            <input class="field" value="" placeholder="Поиск по партии или изделию" />
+            <select class="select">
+              <option>Все изделия</option>
+              <option>Контроллер DUOS GPS</option>
+              <option>Контроллер SOLO</option>
+            </select>
+            <select class="select">
+              <option>Все этапы</option>
+              <option>SMT</option>
+              <option>Ручная сборка</option>
+              <option>Прошивка</option>
+              <option>ОТК</option>
+            </select>
+          </div>
+          <div class="filters">
+            <span class="chip blue">Показана WIP-доска</span>
+            <span class="chip neutral">Список партий</span>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <div class="board" aria-label="WIP доска микроэлектроники">
+            <section class="lane">
+              <div class="lane-header">
+                <div class="lane-title"><span class="lane-dot plan"></span>План</div>
+                <div class="lane-count">3 партии</div>
+              </div>
+
+              <article class="wip-card">
+                <div class="wip-topline">
+                  <div>
+                    <div class="wip-number">ME-000127</div>
+                    <div class="wip-name">Контроллер SOLO</div>
+                  </div>
+                  <div class="qty">80 <span>шт</span></div>
+                </div>
+                <div class="meta-grid">
+                  <div class="meta"><span>PCB</span><strong>rev 1.4</strong></div>
+                  <div class="meta"><span>FW</span><strong>2.0.1</strong></div>
+                </div>
+                <span class="chip amber">Ожидает запуска</span>
+                <div class="card-actions">
+                  <button class="btn">Запустить</button>
+                </div>
+              </article>
+
+              <article class="wip-card">
+                <div class="wip-topline">
+                  <div>
+                    <div class="wip-number">ME-000129</div>
+                    <div class="wip-name">Контроллер ПСС 100Вт</div>
+                  </div>
+                  <div class="qty">30 <span>шт</span></div>
+                </div>
+                <div class="meta-grid">
+                  <div class="meta"><span>PCB</span><strong>rev 3.0</strong></div>
+                  <div class="meta"><span>FW</span><strong>-</strong></div>
+                </div>
+                <span class="chip neutral">Можно стартовать с ОТК</span>
+              </article>
+            </section>
+
+            <section class="lane">
+              <div class="lane-header">
+                <div class="lane-title"><span class="lane-dot smt"></span>SMT</div>
+                <div class="lane-count">112 шт</div>
+              </div>
+
+              <article class="wip-card selected">
+                <div class="wip-topline">
+                  <div>
+                    <div class="wip-number">ME-000123</div>
+                    <div class="wip-name">Контроллер DUOS GPS</div>
+                  </div>
+                  <div class="qty">40 <span>шт</span></div>
+                </div>
+                <div class="meta-grid">
+                  <div class="meta"><span>PCB</span><strong>rev 2.1</strong></div>
+                  <div class="meta"><span>FW</span><strong>1.0.8</strong></div>
+                </div>
+                <span class="chip blue">Материалы в резерве</span>
+                <div class="card-actions">
+                  <button class="btn">Передать</button>
+                  <button class="btn">В доработку</button>
+                </div>
+              </article>
+
+              <article class="wip-card">
+                <div class="wip-topline">
+                  <div>
+                    <div class="wip-number">ME-000128</div>
+                    <div class="wip-name">Контроллер Хроно</div>
+                  </div>
+                  <div class="qty">72 <span>шт</span></div>
+                </div>
+                <div class="meta-grid">
+                  <div class="meta"><span>PCB</span><strong>rev 2.0</strong></div>
+                  <div class="meta"><span>FW</span><strong>1.4.2</strong></div>
+                </div>
+                <span class="chip neutral">Назначено: Иван</span>
+              </article>
+            </section>
+
+            <section class="lane">
+              <div class="lane-header">
+                <div class="lane-title"><span class="lane-dot assembly"></span>Ручная сборка</div>
+                <div class="lane-count">90 шт</div>
+              </div>
+
+              <article class="wip-card">
+                <div class="wip-topline">
+                  <div>
+                    <div class="wip-number">ME-000123</div>
+                    <div class="wip-name">Контроллер DUOS GPS</div>
+                  </div>
+                  <div class="qty">60 <span>шт</span></div>
+                </div>
+                <div class="meta-grid">
+                  <div class="meta"><span>Передано с SMT</span><strong>2 партии</strong></div>
+                  <div class="meta"><span>Дефекты</span><strong>3 шт</strong></div>
+                </div>
+                <span class="chip amber">Есть доработка</span>
+              </article>
+
+              <article class="wip-card">
+                <div class="wip-topline">
+                  <div>
+                    <div class="wip-number">ME-000126</div>
+                    <div class="wip-name">Контроллер датчика движения</div>
+                  </div>
+                  <div class="qty">30 <span>шт</span></div>
+                </div>
+                <span class="chip neutral">Остаток на этапе</span>
+              </article>
+            </section>
+
+            <section class="lane">
+              <div class="lane-header">
+                <div class="lane-title"><span class="lane-dot flash"></span>Прошивка</div>
+                <div class="lane-count">50 шт</div>
+              </div>
+
+              <article class="wip-card">
+                <div class="wip-topline">
+                  <div>
+                    <div class="wip-number">ME-000122</div>
+                    <div class="wip-name">Контроллер табло TSN</div>
+                  </div>
+                  <div class="qty">50 <span>шт</span></div>
+                </div>
+                <div class="meta-grid">
+                  <div class="meta"><span>FW</span><strong>3.8.0</strong></div>
+                  <div class="meta"><span>Зависло</span><strong>1 день</strong></div>
+                </div>
+                <span class="chip blue">Проверка внутри прошивки</span>
+              </article>
+
+              <div class="empty-card">DUOS GPS еще не передан на прошивку: 40 шт на SMT, 60 шт на сборке</div>
+            </section>
+
+            <section class="lane">
+              <div class="lane-header">
+                <div class="lane-title"><span class="lane-dot qc"></span>ОТК</div>
+                <div class="lane-count">48 шт</div>
+              </div>
+
+              <article class="wip-card">
+                <div class="wip-topline">
+                  <div>
+                    <div class="wip-number">ME-000121</div>
+                    <div class="wip-name">Контроллер ПСС 60Вт</div>
+                  </div>
+                  <div class="qty">48 <span>шт</span></div>
+                </div>
+                <div class="meta-grid">
+                  <div class="meta"><span>Годно</span><strong>48 шт</strong></div>
+                  <div class="meta"><span>Брак</span><strong>0 шт</strong></div>
+                </div>
+                <span class="chip green">Готово к решению</span>
+                <div class="card-actions">
+                  <button class="btn">На склад</button>
+                </div>
+              </article>
+            </section>
+
+            <section class="lane">
+              <div class="lane-header">
+                <div class="lane-title"><span class="lane-dot stock"></span>Готово к складу</div>
+                <div class="lane-count">40 шт</div>
+              </div>
+
+              <article class="wip-card">
+                <div class="wip-topline">
+                  <div>
+                    <div class="wip-number">ME-000120</div>
+                    <div class="wip-name">Контроллер заряда MPPT</div>
+                  </div>
+                  <div class="qty">40 <span>шт</span></div>
+                </div>
+                <div class="meta-grid">
+                  <div class="meta"><span>Компоненты</span><strong>списать</strong></div>
+                  <div class="meta"><span>Приход</span><strong>ГП</strong></div>
+                </div>
+                <span class="chip green">Ждет приходования</span>
+                <div class="card-actions">
+                  <button class="btn primary">Оформить</button>
+                </div>
+              </article>
+            </section>
+          </div>
+
+          <aside class="side-stack">
+            <section class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Передача этапа</h2>
+                <span class="chip blue">ME-000123</span>
+              </div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div>
+                    <label class="field-label">Откуда</label>
+                    <input class="full-field" value="SMT - 40 шт доступно" readonly />
+                  </div>
+                  <div>
+                    <label class="field-label">Куда передать</label>
+                    <select class="full-field">
+                      <option>Ручная сборка</option>
+                      <option>Прошивка</option>
+                      <option>ОТК</option>
+                      <option>В доработку</option>
+                    </select>
+                  </div>
+                  <div class="split-row">
+                    <div>
+                      <label class="field-label">Количество</label>
+                      <input class="full-field" value="25" />
+                    </div>
+                    <div>
+                      <label class="field-label">Остаток</label>
+                      <input class="full-field" value="15 на SMT" readonly />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label">Комментарий</label>
+                    <textarea class="full-field">Передана первая часть после линии.</textarea>
+                  </div>
+                  <button class="btn primary">Передать количество</button>
+                  <div class="hint">Если сотрудник передает 25 из 40, остальные 15 автоматически остаются на SMT.</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">ОТК / склад</h2>
+                <span class="chip neutral">только диспетчер</span>
+              </div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div>
+                    <label class="field-label">Годно на ОТК</label>
+                    <input class="full-field" value="48 шт" readonly />
+                  </div>
+                  <button class="btn primary">Принять 48 на склад</button>
+                  <button class="btn">Вернуть на доработку</button>
+                  <button class="btn">Списать окончательный брак</button>
+                </div>
+                <div class="hint">При приходе годных списываются компоненты из резерва партии и приходуются контроллеры.</div>
+              </div>
+            </section>
+          </aside>
+
+          <section class="panel report-panel">
+            <div class="panel-header">
+              <div class="report-title">
+                <span class="report-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                </span>
+                <h2 class="panel-title">Брак и доработка</h2>
+              </div>
+              <button class="btn">Открыть отчет</button>
+            </div>
+            <div class="panel-body">
+              <table class="defect-table">
+                <thead>
+                  <tr>
+                    <th>Партия</th>
+                    <th>Изделие</th>
+                    <th>Где обнаружено</th>
+                    <th>Кол-во</th>
+                    <th>Статус</th>
+                    <th>Причина</th>
+                    <th>Дней</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>ME-000123</td>
+                    <td>Контроллер DUOS GPS</td>
+                    <td>Ручная сборка</td>
+                    <td>3</td>
+                    <td><span class="chip amber">В доработке</span></td>
+                    <td>Разъем питания, пайка</td>
+                    <td>2</td>
+                  </tr>
+                  <tr>
+                    <td>ME-000122</td>
+                    <td>Контроллер табло TSN</td>
+                    <td>Прошивка</td>
+                    <td>4</td>
+                    <td><span class="chip amber">Осталось на этапе</span></td>
+                    <td>Ожидает повторной проверки</td>
+                    <td>1</td>
+                  </tr>
+                  <tr>
+                    <td>ME-000119</td>
+                    <td>Контроллер Хроно</td>
+                    <td>ОТК</td>
+                    <td>6</td>
+                    <td><span class="chip red">Списано в брак</span></td>
+                    <td>Повреждение платы</td>
+                    <td>0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

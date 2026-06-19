@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ERP Pulse - Окно работ диспетчера</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #f9fafc;
+      --line: #d9e0ea;
+      --line-strong: #c3ccd9;
+      --text: #172033;
+      --muted: #667085;
+      --brand: #2563eb;
+      --brand-soft: #e8f0ff;
+      --green: #15803d;
+      --green-soft: #e9f7ef;
+      --amber: #b45309;
+      --amber-soft: #fff4df;
+      --red: #b42318;
+      --red-soft: #fff0ee;
+      --violet: #6d28d9;
+      --violet-soft: #f1eaff;
+      --radius: 8px;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 238px minmax(0, 1fr) 390px;
+    }
+
+    .sidebar {
+      background: #101828;
+      color: #eef4ff;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 0 8px 8px;
+    }
+
+    .mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      background: #2563eb;
+      color: white;
+      font-weight: 800;
+    }
+
+    .nav-section-title {
+      margin: 18px 8px 6px;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #98a2b3;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 38px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: #d0d5dd;
+    }
+
+    .nav-symbol {
+      min-width: 24px;
+      height: 24px;
+      border: 1px solid rgba(208, 213, 221, .24);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #d0d5dd;
+    }
+
+    .nav-item.active {
+      background: #1d2939;
+      color: white;
+      box-shadow: inset 3px 0 0 #60a5fa;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 20px;
+    }
+
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .head-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    button,
+    .button {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--text);
+      min-height: 34px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .button.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: white;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      min-height: 82px;
+    }
+
+    .kpi span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .kpi strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .kpi small {
+      display: block;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .filters {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1.4fr repeat(4, minmax(150px, .8fr)) auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .control {
+      min-height: 36px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--surface-2);
+      padding: 8px 10px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(650px, 1fr) 300px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      min-height: 48px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .segment {
+      padding: 6px 10px;
+      border-right: 1px solid var(--line-strong);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .segment:last-child {
+      border-right: 0;
+    }
+
+    .segment.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      background: #fbfcfe;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tr.selected {
+      background: #f4f8ff;
+      box-shadow: inset 3px 0 0 var(--brand);
+    }
+
+    .request {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 170px;
+    }
+
+    .request strong,
+    .work-title strong {
+      font-size: 14px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .work-title {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 220px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 12px;
+      background: #eef2f7;
+      color: #344054;
+      white-space: nowrap;
+    }
+
+    .chip.blue {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .chip.green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .chip.amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .chip.red {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .chip.violet {
+      background: var(--violet-soft);
+      color: var(--violet);
+    }
+
+    .assignee {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 145px;
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e0e7ff;
+      color: #3730a3;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 12px;
+      flex: 0 0 auto;
+    }
+
+    .progress {
+      width: 90px;
+      height: 8px;
+      border-radius: 999px;
+      background: #eaecf0;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress div {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--brand);
+    }
+
+    .side {
+      display: grid;
+      gap: 14px;
+    }
+
+    .load-list {
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .load-row {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+      background: var(--surface-2);
+    }
+
+    .load-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .drawer {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .detail-drawer {
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      border-top: 0;
+      border-right: 0;
+      border-bottom: 0;
+      border-radius: 0;
+      overflow-y: auto;
+    }
+
+    .drawer-head {
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: .08em;
+      font-weight: 700;
+    }
+
+    .drawer-title {
+      margin: 4px 0 3px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 2px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tab {
+      padding: 10px 12px;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab.active {
+      color: var(--brand);
+      border-color: var(--brand);
+      font-weight: 600;
+    }
+
+    .drawer-body {
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .detail-drawer .drawer-body {
+      grid-template-columns: 1fr;
+    }
+
+    .info-field {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      position: relative;
+      min-height: 58px;
+      background: var(--surface-2);
+    }
+
+    .info-field.wide {
+      grid-column: 1 / -1;
+    }
+
+    .info-field label {
+      position: absolute;
+      top: -8px;
+      left: 9px;
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 0 4px;
+      font-size: 11px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      margin-top: 5px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+
+    .note {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 9px;
+      background: white;
+    }
+
+    @media (max-width: 1320px) {
+      .app {
+        grid-template-columns: 72px minmax(0, 1fr) 360px;
+      }
+
+      .nav-label,
+      .nav-section-title,
+      .brand span {
+        display: none;
+      }
+
+      .sidebar {
+        align-items: center;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        grid-template-columns: repeat(2, minmax(160px, 1fr));
+      }
+    }
+
+    @media (max-width: 1020px) {
+      .app {
+        grid-template-columns: 72px 1fr;
+      }
+
+      .detail-drawer {
+        position: fixed;
+        inset: 0 0 0 auto;
+        width: min(390px, calc(100vw - 72px));
+        box-shadow: -18px 0 36px rgba(15, 23, 42, .18);
+        z-index: 10;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .app {
+        display: block;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .detail-drawer {
+        width: min(390px, 92vw);
+      }
+
+      .main {
+        padding: 12px;
+      }
+
+      .page-head {
+        flex-direction: column;
+      }
+
+      .kpis {
+        grid-template-columns: repeat(2, minmax(130px, 1fr));
+      }
+
+      .filters {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 860px;
+      }
+
+      .drawer-body {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="mark">E</div><span>ERP Pulse</span></div>
+      <div>
+        <div class="nav-section-title">Обзор</div>
+        <div class="nav-item"><span class="nav-symbol">РС</span><span class="nav-label">Рабочий стол</span></div>
+      </div>
+      <div>
+        <div class="nav-section-title">Операции</div>
+        <div class="nav-item"><span class="nav-symbol">ПР</span><span class="nav-label">Производство</span></div>
+        <div class="nav-item"><span class="nav-symbol">РМ</span><span class="nav-label">Ремонт</span></div>
+        <div class="nav-item active"><span class="nav-symbol">РБ</span><span class="nav-label">Работы</span></div>
+        <div class="nav-item"><span class="nav-symbol">ЛГ</span><span class="nav-label">Логистика</span></div>
+      </div>
+      <div>
+        <div class="nav-section-title">Склад</div>
+        <div class="nav-item"><span class="nav-symbol">ОС</span><span class="nav-label">Остатки</span></div>
+        <div class="nav-item"><span class="nav-symbol">ПМ</span><span class="nav-label">Приемки</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="page-head">
+        <div>
+          <h1>Работы</h1>
+          <div class="subtitle">Единое окно диспетчера: какие работы открыты по заявкам и заказам, кто назначен, что уже в работе и где есть просрочка.</div>
+        </div>
+        <div class="head-actions">
+          <button>⟳ Обновить</button>
+          <button>⇩ Экспорт</button>
+          <button class="button primary">＋ Назначить работу</button>
+        </div>
+      </header>
+
+      <section class="kpis" aria-label="Сводка работ">
+        <div class="kpi"><span>Открыто работ</span><strong>47</strong><small>Производство, ремонт, ПО</small></div>
+        <div class="kpi"><span>В работе сейчас</span><strong>18</strong><small>6 исполнителей активны</small></div>
+        <div class="kpi"><span>Без исполнителя</span><strong>5</strong><small>Нужно назначение</small></div>
+        <div class="kpi"><span>Просрочено</span><strong>4</strong><small>2 критичных заявки</small></div>
+        <div class="kpi"><span>Готово сегодня</span><strong>9</strong><small>По 7 заявкам</small></div>
+      </section>
+
+      <section class="filters" aria-label="Фильтры">
+        <div class="field">
+          <label>Поиск</label>
+          <div class="control">Заявка, заказ, изделие, операция <span>⌕</span></div>
+        </div>
+        <div class="field">
+          <label>Тип</label>
+          <div class="control">Все работы <span>⌄</span></div>
+        </div>
+        <div class="field">
+          <label>Статус</label>
+          <div class="control">Открытые <span>⌄</span></div>
+        </div>
+        <div class="field">
+          <label>Исполнитель</label>
+          <div class="control">Все <span>⌄</span></div>
+        </div>
+        <div class="field">
+          <label>Срок</label>
+          <div class="control">Эта неделя <span>⌄</span></div>
+        </div>
+        <button>Сбросить</button>
+      </section>
+
+      <section class="workspace">
+        <div>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Работы по заявкам</h2>
+              <div class="segmented" aria-label="Режим группировки">
+                <div class="segment active">По заявкам</div>
+                <div class="segment">По исполнителям</div>
+                <div class="segment">По срокам</div>
+              </div>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Заявка / заказ</th>
+                  <th>Работа</th>
+                  <th>Исполнитель</th>
+                  <th>Статус</th>
+                  <th>Прогресс</th>
+                  <th>Срок</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="selected">
+                  <td>
+                    <div class="request">
+                      <strong>Ремонт Р-1048</strong>
+                      <span class="muted">ООО “Север”, Блок управления X2</span>
+                      <div class="chips"><span class="chip violet">Ремонт</span><span class="chip">2 строки</span></div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="work-title">
+                      <strong>Диагностика и замена разъема</strong>
+                      <span class="muted">Строка 1 · SN-48-221 · 3 шт.</span>
+                    </div>
+                  </td>
+                  <td><div class="assignee"><div class="avatar">АП</div><div><strong>Андрей Петров</strong><div class="muted">Ремонт</div></div></div></td>
+                  <td><span class="chip blue">В работе</span></td>
+                  <td><div>1 / 3 шт.</div><div class="progress"><div style="width: 33%"></div></div></td>
+                  <td><span class="chip amber">Сегодня 18:00</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="request">
+                      <strong>ПЗ-2317</strong>
+                      <span class="muted">Контроллер IO-Pulse 12В</span>
+                      <div class="chips"><span class="chip green">Производство</span><span class="chip">Заказ клиента</span></div>
+                    </div>
+                  </td>
+                  <td><div class="work-title"><strong>Сборка платы</strong><span class="muted">Операция SMT-020 · 20 шт.</span></div></td>
+                  <td><div class="assignee"><div class="avatar">МК</div><div><strong>Мария Кузнецова</strong><div class="muted">Монтаж</div></div></div></td>
+                  <td><span class="chip blue">В работе</span></td>
+                  <td><div>12 / 20 шт.</div><div class="progress"><div style="width: 60%"></div></div></td>
+                  <td><span class="chip">Завтра</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="request">
+                      <strong>ПЗ-2299</strong>
+                      <span class="muted">Пульт управления Solar</span>
+                      <div class="chips"><span class="chip green">Производство</span><span class="chip">Микроэл.</span></div>
+                    </div>
+                  </td>
+                  <td><div class="work-title"><strong>Прошивка и тест</strong><span class="muted">Software task · Версия 2.4.1</span></div></td>
+                  <td><div class="assignee"><div class="avatar">ДС</div><div><strong>Дмитрий Смирнов</strong><div class="muted">ПО</div></div></div></td>
+                  <td><span class="chip amber">Назначено</span></td>
+                  <td><div>0 / 10 шт.</div><div class="progress"><div style="width: 0%"></div></div></td>
+                  <td><span class="chip red">Просрочено</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="request">
+                      <strong>Ремонт Р-1041</strong>
+                      <span class="muted">ИП Морозов, Датчик T12</span>
+                      <div class="chips"><span class="chip violet">Ремонт</span></div>
+                    </div>
+                  </td>
+                  <td><div class="work-title"><strong>Финальная проверка</strong><span class="muted">Строка 2 · 1 шт.</span></div></td>
+                  <td><div class="assignee"><div class="avatar">ЕЛ</div><div><strong>Елена Лебедева</strong><div class="muted">ОТК</div></div></div></td>
+                  <td><span class="chip green">Готово</span></td>
+                  <td><div>1 / 1 шт.</div><div class="progress"><div style="width: 100%; background: var(--green)"></div></div></td>
+                  <td><span class="chip">Сегодня</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="request">
+                      <strong>ПЗ-2322</strong>
+                      <span class="muted">Шкаф автоматики A-17</span>
+                      <div class="chips"><span class="chip green">Производство</span></div>
+                    </div>
+                  </td>
+                  <td><div class="work-title"><strong>Электромонтаж</strong><span class="muted">Операция EL-030 · 2 шт.</span></div></td>
+                  <td><div class="assignee"><div class="avatar">--</div><div><strong>Не назначен</strong><div class="muted">Требуется диспетчер</div></div></div></td>
+                  <td><span class="chip red">Без исполнителя</span></td>
+                  <td><div>0 / 2 шт.</div><div class="progress"><div style="width: 0%"></div></div></td>
+                  <td><span class="chip amber">Через 2 дня</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+        </div>
+
+        <aside class="side">
+          <section class="panel">
+            <div class="panel-head"><h2>Загрузка исполнителей</h2><span class="muted">Сегодня</span></div>
+            <div class="load-list">
+              <div class="load-row">
+                <div class="load-top"><strong>Андрей Петров</strong><span class="chip blue">4 работы</span></div>
+                <div class="muted">2 в работе · 1 срочная</div>
+                <div class="progress"><div style="width: 82%; background: var(--amber)"></div></div>
+              </div>
+              <div class="load-row">
+                <div class="load-top"><strong>Мария Кузнецова</strong><span class="chip blue">6 работ</span></div>
+                <div class="muted">SMT, монтаж · без просрочек</div>
+                <div class="progress"><div style="width: 68%"></div></div>
+              </div>
+              <div class="load-row">
+                <div class="load-top"><strong>Дмитрий Смирнов</strong><span class="chip red">2 проср.</span></div>
+                <div class="muted">ПО · нужна переоценка срока</div>
+                <div class="progress"><div style="width: 92%; background: var(--red)"></div></div>
+              </div>
+              <div class="load-row">
+                <div class="load-top"><strong>Не назначено</strong><span class="chip red">5 работ</span></div>
+                <div class="muted">Показывать первыми в очереди</div>
+                <div class="progress"><div style="width: 44%; background: var(--red)"></div></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h2>Очередь внимания</h2></div>
+            <div class="load-list">
+              <div class="load-row"><strong>ПЗ-2299 · прошивка</strong><div class="muted">Просрочено, исполнитель назначен</div></div>
+              <div class="load-row"><strong>ПЗ-2322 · электромонтаж</strong><div class="muted">Нет исполнителя, срок через 2 дня</div></div>
+              <div class="load-row"><strong>Р-1048 · ремонт</strong><div class="muted">Работа идет, риск не успеть сегодня</div></div>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <aside class="detail-drawer drawer" aria-label="Детали выбранной работы">
+      <div class="drawer-head">
+        <div>
+          <div class="eyebrow">Работа по ремонтной заявке</div>
+          <div class="drawer-title">Диагностика и замена разъема</div>
+          <div class="muted">Ремонт Р-1048 · Строка 1 · Блок управления X2 · SN-48-221</div>
+        </div>
+        <div class="chips"><span class="chip blue">В работе</span><span class="chip amber">Срок сегодня</span></div>
+      </div>
+      <div class="tabs">
+        <div class="tab active">Информация</div>
+        <div class="tab">Управление</div>
+        <div class="tab">История</div>
+        <div class="tab">Чат</div>
+      </div>
+      <div class="drawer-body">
+        <div class="info-field"><label>Источник</label><strong>Ремонт</strong><div class="muted">Производство, ремонт и прошивка показываются в одном формате</div></div>
+        <div class="info-field"><label>Исполнитель</label><strong>Андрей Петров</strong><div class="muted">full_name, username только fallback</div></div>
+        <div class="info-field"><label>Количество</label><strong>1 из 3 шт.</strong><div class="muted">Осталось 2 шт.</div></div>
+        <div class="info-field"><label>Начало</label><strong>Сегодня 10:24</strong><div class="muted">Открытая сессия выполнения</div></div>
+        <div class="info-field"><label>Плановый срок</label><strong>Сегодня 18:00</strong><div class="muted">Риск просрочки через 3 часа</div></div>
+        <div class="info-field wide">
+          <label>Действия</label>
+          <div class="chips">
+            <span class="chip blue">Открыть заявку</span>
+            <span class="chip">Сменить исполнителя</span>
+            <span class="chip">История</span>
+          </div>
+        </div>
+        <div class="info-field wide">
+          <label>Последние события</label>
+          <div class="timeline">
+            <div class="timeline-row"><div class="dot"></div><div class="note"><strong>10:24 Андрей Петров начал работу</strong><div class="muted">Статус изменен на “В работе”</div></div></div>
+            <div class="timeline-row"><div class="dot" style="background: var(--amber)"></div><div class="note"><strong>09:10 Диспетчер назначил работу</strong><div class="muted">План: 3 шт., приоритет 80</div></div></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

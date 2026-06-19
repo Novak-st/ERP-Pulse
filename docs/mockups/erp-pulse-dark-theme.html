@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ERP Pulse Dark Theme Mockup</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, Inter, system-ui, Roboto, "Segoe UI", Arial, sans-serif;
+        --erp-background: #1e1e1e;
+        --erp-surface: #262626;
+        --erp-surface-muted: #2b2b2b;
+        --erp-surface-subtle: #303030;
+        --erp-surface-neutral: #343434;
+        --erp-surface-hover: #333333;
+        --erp-surface-selected: #3a272a;
+        --erp-table-header: #2a2a2a;
+        --erp-text: #e7e7e7;
+        --erp-text-strong: #f3f3f3;
+        --erp-text-body: #dedede;
+        --erp-text-soft: #c9c9c9;
+        --erp-text-medium: #b2b2b2;
+        --erp-text-secondary: #9f9f9f;
+        --erp-text-muted: #8c8c8c;
+        --erp-text-subtle: #737373;
+        --erp-text-nav: #d0d0d0;
+        --erp-foreground: var(--erp-text);
+        --erp-on-brand: #ffffff;
+        --erp-brand: #d64b52;
+        --erp-brand-hover: #f06b70;
+        --erp-brand-soft: #3a2528;
+        --erp-brand-border: #7d3a3f;
+        --erp-link: #7fb4ff;
+        --erp-muted: #929292;
+        --erp-muted-soft: #303030;
+        --erp-border: #3a3a3a;
+        --erp-border-ui: #444444;
+        --erp-border-muted: #343434;
+        --erp-border-soft: #303030;
+        --erp-border-subtle: #2c2c2c;
+        --erp-border-control: #515151;
+        --erp-border-strong: #5f5f5f;
+        --erp-ring: #f06b70;
+        --erp-danger: #ff7a7a;
+        --erp-danger-soft: #3a2424;
+        --erp-danger-border: #764448;
+        --erp-warning: #f5bf5a;
+        --erp-warning-soft: #3a2f1d;
+        --erp-warning-border: #7a602b;
+        --erp-success: #63d18a;
+        --erp-success-soft: #213428;
+        --erp-success-border: #467858;
+        --erp-info: #7fb4ff;
+        --erp-info-soft: #202d3f;
+        --erp-info-border: #3e6394;
+        --erp-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+        --erp-shadow-panel: 0 20px 50px rgba(0, 0, 0, 0.34);
+        --erp-shadow-brand: 0 10px 24px rgba(214, 75, 82, 0.22);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--erp-background);
+        color: var(--erp-foreground);
+        margin: 0;
+      }
+
+      .shell {
+        display: grid;
+        grid-template-columns: 236px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        background: var(--erp-surface);
+        border-right: 1px solid var(--erp-border);
+        padding: 16px 12px;
+      }
+
+      .brand {
+        align-items: center;
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        padding: 0 8px;
+      }
+
+      .brand-mark {
+        background: var(--erp-brand);
+        border-radius: 8px;
+        box-shadow: var(--erp-shadow-brand);
+        height: 30px;
+        width: 30px;
+      }
+
+      .brand strong {
+        color: var(--erp-text-strong);
+        display: block;
+        font-size: 15px;
+      }
+
+      .brand span {
+        color: var(--erp-muted);
+        display: block;
+        font-size: 12px;
+      }
+
+      .nav-item {
+        align-items: center;
+        border-radius: 6px;
+        color: var(--erp-text-nav);
+        display: flex;
+        font-size: 14px;
+        gap: 10px;
+        height: 36px;
+        padding: 0 10px;
+      }
+
+      .nav-item + .nav-item {
+        margin-top: 4px;
+      }
+
+      .nav-item::before {
+        background: currentColor;
+        border-radius: 6px;
+        content: "";
+        height: 16px;
+        opacity: 0.7;
+        width: 16px;
+      }
+
+      .nav-item.active {
+        background: var(--erp-brand-soft);
+        box-shadow: inset 3px 0 0 var(--erp-brand), inset 0 0 0 1px var(--erp-brand-border);
+        color: var(--erp-brand-hover);
+      }
+
+      .main {
+        min-width: 0;
+      }
+
+      .topbar {
+        align-items: center;
+        background: var(--erp-surface);
+        border-bottom: 1px solid var(--erp-border);
+        box-shadow: inset 0 -2px 0 var(--erp-brand);
+        display: flex;
+        gap: 12px;
+        height: 58px;
+        justify-content: space-between;
+        padding: 0 20px;
+      }
+
+      .search {
+        background: var(--erp-surface-muted);
+        border: 1px solid var(--erp-border-ui);
+        border-radius: 6px;
+        color: var(--erp-muted);
+        min-width: 320px;
+        padding: 8px 11px;
+      }
+
+      .profile {
+        align-items: center;
+        display: flex;
+        gap: 10px;
+      }
+
+      .avatar {
+        background: var(--erp-info-soft);
+        border: 1px solid var(--erp-info-border);
+        border-radius: 50%;
+        color: var(--erp-info);
+        display: grid;
+        font-weight: 700;
+        height: 32px;
+        place-items: center;
+        width: 32px;
+      }
+
+      .content {
+        display: grid;
+        gap: 16px;
+        padding: 22px 20px 36px;
+      }
+
+      .toolbar {
+        align-items: center;
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+      }
+
+      h1 {
+        color: var(--erp-text-strong);
+        font-size: 23px;
+        line-height: 1.2;
+        margin: 0;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      button {
+        border: 1px solid var(--erp-border);
+        border-radius: 6px;
+        color: var(--erp-foreground);
+        font: inherit;
+        font-weight: 650;
+        height: 36px;
+        padding: 0 13px;
+      }
+
+      .btn-secondary {
+        background: var(--erp-surface);
+      }
+
+      .btn-primary {
+        background: var(--erp-brand);
+        border-color: var(--erp-brand);
+        box-shadow: var(--erp-shadow-brand);
+        color: var(--erp-on-brand);
+      }
+
+      .metrics {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .metric,
+      .panel,
+      .drawer {
+        background: var(--erp-surface);
+        border: 1px solid var(--erp-border);
+        border-radius: 8px;
+        box-shadow: var(--erp-shadow-xs);
+      }
+
+      .metric {
+        border-bottom: 2px solid var(--accent);
+        min-height: 96px;
+        padding: 14px;
+      }
+
+      .metric-top {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .icon {
+        background: var(--soft);
+        border-radius: 7px;
+        color: var(--accent);
+        display: grid;
+        font-weight: 760;
+        height: 32px;
+        place-items: center;
+        width: 32px;
+      }
+
+      .metric-value {
+        color: var(--erp-text-strong);
+        font-size: 28px;
+        font-weight: 760;
+        line-height: 1;
+        margin-top: 12px;
+      }
+
+      .metric-label {
+        color: var(--erp-text-medium);
+        font-size: 12px;
+        font-weight: 650;
+        margin-top: 5px;
+      }
+
+      .layout {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: minmax(0, 1fr) 360px;
+      }
+
+      .panel-title {
+        align-items: center;
+        border-bottom: 1px solid var(--erp-border);
+        display: flex;
+        height: 48px;
+        justify-content: space-between;
+        padding: 0 16px;
+      }
+
+      .panel-title strong {
+        color: var(--erp-text-strong);
+        font-size: 15px;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+
+      th {
+        background: var(--erp-table-header);
+        color: var(--erp-muted);
+        font-size: 12px;
+        font-weight: 650;
+        height: 38px;
+        text-align: left;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid var(--erp-border-soft);
+        padding: 0 16px;
+      }
+
+      td {
+        color: var(--erp-text-body);
+        height: 42px;
+      }
+
+      tr:hover td {
+        background: var(--erp-surface-hover);
+      }
+
+      .chip {
+        background: var(--soft);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--accent);
+        display: inline-flex;
+        font-size: 12px;
+        font-weight: 650;
+        padding: 2px 8px;
+      }
+
+      .drawer {
+        box-shadow: var(--erp-shadow-panel);
+        overflow: hidden;
+      }
+
+      .drawer-head {
+        border-bottom: 1px solid var(--erp-border);
+        padding: 16px;
+      }
+
+      .eyebrow {
+        color: var(--erp-muted);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .drawer-head h2 {
+        color: var(--erp-text-strong);
+        font-size: 18px;
+        line-height: 1.25;
+        margin: 5px 0 3px;
+      }
+
+      .drawer-head p {
+        color: var(--erp-muted);
+        margin: 0;
+      }
+
+      .tabs {
+        border-bottom: 1px solid var(--erp-border);
+        display: flex;
+        gap: 2px;
+        padding: 0 12px;
+      }
+
+      .tab {
+        color: var(--erp-text-secondary);
+        font-size: 13px;
+        font-weight: 650;
+        padding: 11px 8px 9px;
+      }
+
+      .tab.active {
+        box-shadow: inset 0 -2px 0 var(--erp-brand);
+        color: var(--erp-text-strong);
+      }
+
+      .fields {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: 1fr 1fr;
+        padding: 16px;
+      }
+
+      .field {
+        align-content: center;
+        background: var(--erp-surface);
+        border: 1px solid var(--erp-border);
+        border-radius: 6px;
+        display: grid;
+        min-height: 42px;
+        padding: 11px 12px 8px;
+        position: relative;
+      }
+
+      .field span {
+        background: var(--erp-surface);
+        color: var(--erp-muted);
+        font-size: 12px;
+        left: 10px;
+        padding: 0 4px;
+        position: absolute;
+        top: -7px;
+      }
+
+      .field strong {
+        color: var(--erp-foreground);
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .wide {
+        grid-column: 1 / -1;
+      }
+
+      @media (max-width: 960px) {
+        .shell,
+        .layout,
+        .metrics {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          display: none;
+        }
+
+        .search {
+          min-width: 0;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark"></div>
+          <div>
+            <strong>ERP Pulse</strong>
+            <span>Операционный контур</span>
+          </div>
+        </div>
+        <div class="nav-item active">Диспетчерская</div>
+        <div class="nav-item">Закупки</div>
+        <div class="nav-item">Склад</div>
+        <div class="nav-item">Производство</div>
+        <div class="nav-item">Справочники</div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="search">Поиск по заявкам, заказам и партиям</div>
+          <div class="profile">
+            <span style="color: var(--erp-text-medium)">Иван Петров</span>
+            <div class="avatar">ИП</div>
+          </div>
+        </header>
+
+        <section class="content">
+          <div class="toolbar">
+            <h1>Диспетчерская производства</h1>
+            <div class="actions">
+              <button class="btn-secondary">Фильтры</button>
+              <button class="btn-primary">Создать заявку</button>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <article class="metric" style="--accent: var(--erp-brand); --soft: var(--erp-brand-soft)">
+              <div class="metric-top"><span class="icon">!</span><span class="chip" style="--accent: var(--erp-brand-hover); --soft: var(--erp-brand-soft); --border: var(--erp-brand-border)">7 срочно</span></div>
+              <div class="metric-value">24</div>
+              <div class="metric-label">Активные заявки</div>
+            </article>
+            <article class="metric" style="--accent: var(--erp-warning); --soft: var(--erp-warning-soft)">
+              <div class="metric-top"><span class="icon">~</span><span class="chip" style="--accent: var(--erp-warning); --soft: var(--erp-warning-soft); --border: var(--erp-warning-border)">на контроле</span></div>
+              <div class="metric-value">11</div>
+              <div class="metric-label">Ожидают материалов</div>
+            </article>
+            <article class="metric" style="--accent: var(--erp-success); --soft: var(--erp-success-soft)">
+              <div class="metric-top"><span class="icon">✓</span><span class="chip" style="--accent: var(--erp-success); --soft: var(--erp-success-soft); --border: var(--erp-success-border)">смена</span></div>
+              <div class="metric-value">68%</div>
+              <div class="metric-label">Загрузка участка</div>
+            </article>
+            <article class="metric" style="--accent: var(--erp-info); --soft: var(--erp-info-soft)">
+              <div class="metric-top"><span class="icon">i</span><span class="chip" style="--accent: var(--erp-info); --soft: var(--erp-info-soft); --border: var(--erp-info-border)">новые</span></div>
+              <div class="metric-value">5</div>
+              <div class="metric-label">Сообщения в объектах</div>
+            </article>
+          </div>
+
+          <div class="layout">
+            <section class="panel">
+              <div class="panel-title">
+                <strong>Очередь работ</strong>
+                <span style="color: var(--erp-muted); font-size: 13px">обновлено 10:42</span>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Номер</th>
+                    <th>Изделие</th>
+                    <th>Статус</th>
+                    <th>Ответственный</th>
+                    <th>Срок</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>PO-1048</td>
+                    <td>Контроллер питания</td>
+                    <td><span class="chip" style="--accent: var(--erp-warning); --soft: var(--erp-warning-soft); --border: var(--erp-warning-border)">Материалы</span></td>
+                    <td>Мария Орлова</td>
+                    <td>Сегодня</td>
+                  </tr>
+                  <tr>
+                    <td>PO-1049</td>
+                    <td>Плата интерфейса</td>
+                    <td><span class="chip" style="--accent: var(--erp-success); --soft: var(--erp-success-soft); --border: var(--erp-success-border)">В работе</span></td>
+                    <td>Алексей Смирнов</td>
+                    <td>Завтра</td>
+                  </tr>
+                  <tr>
+                    <td>PO-1051</td>
+                    <td>Модуль реле</td>
+                    <td><span class="chip" style="--accent: var(--erp-info); --soft: var(--erp-info-soft); --border: var(--erp-info-border)">Проверка</span></td>
+                    <td>Ирина Кузнецова</td>
+                    <td>22 июня</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <aside class="drawer">
+              <div class="drawer-head">
+                <div class="eyebrow">Производственный заказ</div>
+                <h2>Контроллер питания</h2>
+                <p>PO-1048 · партия 120 шт.</p>
+              </div>
+              <div class="tabs">
+                <div class="tab active">Информация</div>
+                <div class="tab">Управление</div>
+                <div class="tab">Files</div>
+                <div class="tab">History</div>
+                <div class="tab">Chat</div>
+              </div>
+              <div class="fields">
+                <div class="field"><span>Статус</span><strong>Ожидает материалы</strong></div>
+                <div class="field"><span>Приоритет</span><strong>Высокий</strong></div>
+                <div class="field"><span>Ответственный</span><strong>Мария Орлова</strong></div>
+                <div class="field"><span>Срок</span><strong>Сегодня, 18:00</strong></div>
+                <div class="field wide"><span>Комментарий</span><strong>Нужно проверить замену партии конденсаторов перед запуском участка.</strong></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

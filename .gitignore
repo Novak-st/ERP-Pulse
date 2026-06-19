@@ -1,0 +1,54 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python / Django
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+*.sqlite3
+*.db
+*.bak
+db.sqlite3
+media/
+staticfiles/
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Logs / env
+*.log
+.env
+.env.*
+
+# Local import/source data
+*.xls
+*.xlsx
+*.xlsm
+docs/data_first/
+docs/specification/
+docs/superpowers/
+
+# Local reference templates
+frontend/sneat-vuetify-vuejs-admin-template-v2.3.0/
+
+# Local git worktrees
+.worktrees/
+
+# Local agent/tool artifacts
+.playwright-mcp/
+.superpowers/
+.tools/
+tmp/

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>User KPI Scale Options</title>
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #fff;
+        --text: #18181b;
+        --muted: #71717a;
+        --border: #e4e4e7;
+        --brand: #961618;
+        --brand-soft: #fff1f2;
+        --danger: #dc2626;
+        --danger-soft: #fef2f2;
+        --success: #15803d;
+        --success-soft: #f0fdf4;
+        --warning: #b45309;
+        --warning-soft: #fffbeb;
+        font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, Inter, "Segoe UI", Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 22px;
+      }
+
+      main {
+        display: grid;
+        gap: 22px;
+        margin: 0 auto;
+        max-width: 1320px;
+      }
+
+      h1 {
+        font-size: 23px;
+        margin: 0;
+      }
+
+      h2 {
+        font-size: 16px;
+        margin: 0 0 10px;
+      }
+
+      .note {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 4px 0 0;
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px;
+      }
+
+      .option-a {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .user-card {
+        border: 1px solid var(--border);
+        border-bottom: 2px solid var(--brand);
+        border-radius: 8px;
+        min-height: 92px;
+        padding: 11px 12px;
+      }
+
+      .user-card__head {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .user-card strong {
+        display: block;
+        font-size: 14px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .user-card small {
+        color: var(--muted);
+        display: block;
+        font-size: 12px;
+        margin-top: 3px;
+      }
+
+      .count {
+        font-size: 26px;
+        font-weight: 760;
+      }
+
+      .bar {
+        background: #f4f4f5;
+        border-radius: 999px;
+        height: 6px;
+        margin-top: 12px;
+        overflow: hidden;
+      }
+
+      .bar span {
+        background: var(--brand);
+        border-radius: inherit;
+        display: block;
+        height: 100%;
+      }
+
+      .option-b {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .list-row {
+        align-items: center;
+        display: grid;
+        gap: 12px;
+        grid-template-columns: minmax(180px, 1fr) minmax(130px, 0.7fr) 70px 100px;
+        min-height: 52px;
+        padding: 9px 12px;
+      }
+
+      .list-row + .list-row {
+        border-top: 1px solid #f0f0f1;
+      }
+
+      .pill {
+        border-radius: 999px;
+        display: inline-flex;
+        font-size: 12px;
+        font-weight: 700;
+        justify-content: center;
+        padding: 4px 8px;
+      }
+
+      .pill--danger {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+
+      .pill--ok {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+
+      .option-c {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+
+      .summary-grid {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .mini-kpi {
+        border: 1px solid var(--border);
+        border-bottom: 2px solid var(--brand);
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      .mini-kpi span {
+        color: var(--muted);
+        display: block;
+        font-size: 12px;
+      }
+
+      .mini-kpi strong {
+        display: block;
+        font-size: 26px;
+        margin-top: 7px;
+      }
+
+      .top-list {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+
+      .top-line {
+        align-items: center;
+        display: grid;
+        gap: 10px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding: 8px 0;
+      }
+
+      .top-line + .top-line {
+        border-top: 1px solid #f0f0f1;
+      }
+
+      @media (max-width: 920px) {
+        .option-a,
+        .summary-grid,
+        .option-c {
+          grid-template-columns: 1fr;
+        }
+
+        .list-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Масштабирование KPI по исполнителям</h1>
+        <p class="note">Проблема: 10 исполнителей нельзя показывать как 10 равнозначных больших KPI-карточек.</p>
+      </header>
+
+      <section class="panel">
+        <h2>Вариант A: компактная сетка с лимитом</h2>
+        <p class="note">Показывать 4-6 карточек: не назначено, просроченные, и топ исполнителей по нагрузке. Остальных убирать в “ещё 6”.</p>
+        <div class="option-a">
+          <div class="user-card">
+            <div class="user-card__head"><div><strong>Не назначено</strong><small>требуется диспетчеризация</small></div><div class="count">5</div></div>
+            <div class="bar"><span style="width: 42%"></span></div>
+          </div>
+          <div class="user-card">
+            <div class="user-card__head"><div><strong>Анна Смирнова</strong><small>2 просрочено</small></div><div class="count">12</div></div>
+            <div class="bar"><span style="width: 88%"></span></div>
+          </div>
+          <div class="user-card">
+            <div class="user-card__head"><div><strong>Иван Петров</strong><small>7 в работе</small></div><div class="count">9</div></div>
+            <div class="bar"><span style="width: 64%"></span></div>
+          </div>
+          <div class="user-card">
+            <div class="user-card__head"><div><strong>Ещё 7</strong><small>открыть полный список</small></div><div class="count">31</div></div>
+            <div class="bar"><span style="width: 74%"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Вариант B: Sneat-style performance list</h2>
+        <p class="note">Вместо карточек: один компактный список. Хорошо работает для 10-20 пользователей.</p>
+        <div class="option-b">
+          <div class="list-row"><strong>Анна Смирнова</strong><span>12 работ · 8 в работе</span><span class="pill pill--danger">2 риска</span><strong>86%</strong></div>
+          <div class="list-row"><strong>Иван Петров</strong><span>9 работ · 7 в работе</span><span class="pill pill--ok">норма</span><strong>64%</strong></div>
+          <div class="list-row"><strong>Сергей Орлов</strong><span>6 работ · 3 в работе</span><span class="pill pill--ok">норма</span><strong>44%</strong></div>
+          <div class="list-row"><strong>Не назначено</strong><span>5 работ · 3 срочные</span><span class="pill pill--danger">назначить</span><strong>31%</strong></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Вариант C: сводка + топ проблем</h2>
+        <p class="note">Лучший вариант для диспетчера: наверху агрегаты, справа только те люди, где нужно действие.</p>
+        <div class="option-c">
+          <div class="summary-grid">
+            <div class="mini-kpi"><span>Всего назначено</span><strong>57</strong></div>
+            <div class="mini-kpi"><span>Без исполнителя</span><strong>5</strong></div>
+            <div class="mini-kpi"><span>С риском</span><strong>8</strong></div>
+          </div>
+          <div class="top-list">
+            <div class="top-line"><span>Анна Смирнова · 2 просрочено</span><span class="pill pill--danger">открыть</span></div>
+            <div class="top-line"><span>Не назначено · 5 работ</span><span class="pill pill--danger">назначить</span></div>
+            <div class="top-line"><span>Иван Петров · высокая нагрузка</span><span class="pill pill--ok">контроль</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
